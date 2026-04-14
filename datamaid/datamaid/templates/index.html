@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DataMaid — Dataset Cleaner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- ── Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon"></span>
+        <span class="logo-text">Data<strong>Maid</strong></span>
+      </div>
+      <p class="tagline">clean your data on one click</p>
+    </div>
+    <div class="header-deco"></div>
+  </header>
+
+  <!-- ── Upload Section  -->
+  <main class="container">
+    <section class="upload-section">
+      <div class="upload-card">
+        <h2 class="section-title">Drop your CSV</h2>
+        <p class="section-sub">We'll check the data and clean it for you.</p>
+
+        <form id="upload-form" action="/clean" method="POST" enctype="multipart/form-data">
+
+          <div class="drop-zone" id="drop-zone">
+            <input type="file" name="file" id="file-input" accept=".csv" hidden>
+            <div class="drop-content">
+              <div class="drop-icon">📄</div>
+              <p class="drop-label">Click to browse or drag & drop</p>
+              <p class="drop-hint">CSV files only · Max 16 MB</p>
+            </div>
+            <div class="file-chosen" id="file-chosen" style="display:none">
+              <span id="file-name-display"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-clean" id="submit-btn" disabled>
+            <span class="btn-text">Clean Dataset</span>
+            <span class="btn-icon"></span>
+          </button>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- ── Loading Spinner  -->
+    <div class="loader-wrap" id="loader" style="display:none">
+      <div class="spinner"></div>
+      <p class="loader-text">Data is being cleaned and formatted</p>
+    </div>
+
+    <!-- ── Error Banner ─── -->
+    <div class="error-banner" id="error-banner" style="display:none">
+      <span></span> <span id="error-msg"></span>
+    </div>
+
+    <!-- ── Results (hidden until data arrives)   -->
+    <section class="results-section" id="results" style="display:none">
+
+      <!-- Overview Stats -->
+      <div class="stats-grid" id="stats-grid"></div>
+
+      <!-- Two-column: Cleaning Log + Column Info -->
+      <div class="twin-grid">
+
+        <div class="panel">
+          <h3 class="panel-title"> Cleaning Log</h3>
+          <ul class="clean-log" id="clean-log"></ul>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title"> Column Overview</h3>
+          <div class="col-list" id="col-list"></div>
+        </div>
+
+      </div>
+
+      <!-- Data Preview -->
+      <div class="panel preview-panel">
+        <h3 class="panel-title"> Preview <span class="preview-note">(first 10 rows)</span></h3>
+        <div class="table-wrap" id="preview-table"></div>
+      </div>
+
+      <!-- Download Button -->
+      <div class="download-wrap">
+        <a class="btn-download" id="download-btn" href="#">
+          <span>⬇</span> Download Cleaned CSV
+        </a>
+      </div>
+
+    </section>
+  </main>
+
+
+
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
